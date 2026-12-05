@@ -1,0 +1,11 @@
+{
+  "name": "game-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "パスコードで保護したゲーム置き場（GitHub Pages 向け）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

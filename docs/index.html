@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>間々田ンシャル生命</title>
+  <style>
+    /* からし色の黄色い地に、赤いハートを縦に並べた見た目 */
+    :root {
+      --yellow: #e9c440;
+      --pink: #d8432f; --pink-light: #f6d9a8; --cream: #fff7df;
+      --mint: #fff7df; --lemon: #fff7df; --lavender: #fff7df; --sky: #fff7df;
+      --text: #4a2c1c; --text-soft: #85604a;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; color: var(--text);
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "M PLUS Rounded 1c", "Kosugi Maru", system-ui, sans-serif;
+      background-color: var(--yellow);
+      /* ハート柄（赤いハートを縦に並べ、となりの列は半分ずらす） */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='76'%3E%3Cpath d='M0 -4C-4 -11 -14 -8 -12 0C-11 5 -4 9 0 13C4 9 11 5 12 0C14 -8 4 -11 0 -4Z' fill='%23d8432f' transform='translate%2824 38%29 scale%281.55%29'/%3E%3Cpath d='M0 -4C-4 -11 -14 -8 -12 0C-11 5 -4 9 0 13C4 9 11 5 12 0C14 -8 4 -11 0 -4Z' fill='%23d8432f' transform='translate%2872 0%29 scale%281.55%29'/%3E%3Cpath d='M0 -4C-4 -11 -14 -8 -12 0C-11 5 -4 9 0 13C4 9 11 5 12 0C14 -8 4 -11 0 -4Z' fill='%23d8432f' transform='translate%2872 76%29 scale%281.55%29'/%3E%3C/svg%3E");
+      background-size: 96px 76px;
+    }
+    [hidden] { display: none !important; }
+    button { font: inherit; cursor: pointer; }
+
+    .logo { margin: 0; font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 800; letter-spacing: .04em; color: var(--pink); text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 4px 4px 0 #9e2a1e; }
+    .logo .ribbon { display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+    @keyframes pop { 0% { transform: scale(.9); opacity: 0; } 70% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
+
+    /* ログイン */
+    #login { min-height: 100%; display: grid; place-items: center; padding: 16px; }
+    .card { position: relative; width: min(380px, 92vw); padding: 36px 28px 28px; border-radius: 32px; background: #fff; border: 4px solid var(--pink); box-shadow: 0 8px 0 #9e2a1e, 0 16px 40px rgba(120, 60, 0, .25); text-align: center; animation: pop .5s ease-out; }
+    .card::before, .card::after { content: "♥"; position: absolute; top: 14px; font-size: 1.2rem; color: var(--pink); }
+    .card::before { left: 20px; }
+    .card::after { right: 20px; }
+    .card .logo { font-size: clamp(1.2rem, 6vw, 1.6rem); white-space: nowrap; }
+    .card p { margin: 10px 0 22px; color: var(--text-soft); font-size: .9rem; }
+    label { display: block; text-align: left; font-size: .85rem; font-weight: bold; margin: 0 0 6px 6px; }
+    input { width: 100%; padding: 13px 16px; font-size: 1rem; border: 3px solid var(--pink-light); border-radius: 999px; background: var(--cream); color: inherit; }
+    input:focus { outline: none; border-color: var(--pink); }
+    .primary { width: 100%; margin-top: 16px; padding: 13px; font-weight: 800; letter-spacing: .1em; border: 0; border-radius: 999px; background: var(--pink); color: #fff; box-shadow: 0 5px 0 #9e2a1e; transition: transform .1s, box-shadow .1s; }
+    .primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #9e2a1e; }
+    .primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #9e2a1e; }
+    .primary:disabled { opacity: .6; cursor: wait; }
+    .msg { min-height: 1.4em; margin-top: 12px; font-size: .85rem; font-weight: bold; color: #c0392b; }
+    .msg.ok { color: #2e7d4f; }
+
+    /* 一覧 */
+    header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px clamp(16px, 4vw, 48px); }
+    .link { border: 3px solid var(--pink-light); background: #fff; color: var(--text-soft); border-radius: 999px; padding: 6px 16px; font-size: .85rem; font-weight: bold; }
+    .link:hover { border-color: var(--pink); color: var(--pink); }
+    main { padding: 0 clamp(16px, 4vw, 48px) 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+    .game { display: block; padding: 24px 22px; border-radius: 28px; background: var(--lavender); border: 4px solid var(--pink); box-shadow: 0 6px 0 #9e2a1e; color: inherit; text-decoration: none; text-align: center; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); animation: pop .45s ease-out backwards; }
+    .game:nth-child(5n+1) { background: var(--pink-light); }
+    .game:nth-child(5n+2) { background: var(--mint); }
+    .game:nth-child(5n+3) { background: #fff; }
+    .game:nth-child(5n+4) { background: var(--sky); }
+    .game:hover, .game:focus-visible { transform: translateY(-6px) rotate(-1.5deg); outline: none; }
+    .emoji { display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #fff; font-size: 2.4rem; }
+    .game h2 { margin: 12px 0 6px; font-size: 1.15rem; }
+    .game p { margin: 0; color: var(--text-soft); font-size: .88rem; line-height: 1.6; }
+
+    /* プレイ画面 */
+    #play { height: 100%; display: flex; flex-direction: column; }
+    #play nav { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: var(--pink); color: #fff; font-weight: bold; }
+    #play nav a { color: #fff; background: rgba(255, 255, 255, .25); padding: 4px 14px; border-radius: 999px; text-decoration: none; }
+    #play nav a:hover { background: rgba(255, 255, 255, .4); }
+    #frame { flex: 1; width: 100%; border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+  <section id="login" hidden>
+    <div class="card">
+      <h1 class="logo"><span class="ribbon">❤️</span> 間々田ンシャル生命</h1>
+      <p>パスコードを知っている人だけが入れます。</p>
+      <form id="form">
+        <label for="passcode">パスコード</label>
+        <input id="passcode" type="password" autocomplete="current-password" required>
+        <button id="submit" class="primary" type="submit">はいる ♡</button>
+        <div id="msg" class="msg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="list" hidden>
+    <header>
+      <h1 class="logo"><span class="ribbon">❤️</span> 間々田ンシャル生命</h1>
+      <button id="logout" class="link" type="button">ログアウト</button>
+    </header>
+    <main><div id="games" class="grid"></div></main>
+  </section>
+
+  <section id="play" hidden>
+    <nav><a href="#">← 一覧にもどる</a><span id="play-title"></span></nav>
+    <iframe id="frame" title="ゲーム" allow="fullscreen; autoplay; gamepad"></iframe>
+  </section>
+
+  <script src="vault.js"></script>
+  <script>
+    // 画面は URL の # で切り替える:  #（一覧） / #play/ゲームID（プレイ）
+    const base = new URL('./', location.href);
+    const $ = (id) => document.getElementById(id);
+    let state = null; // ログイン中: { key, manifest, games }
+
+    function show(id) {
+      for (const s of ['login', 'list', 'play']) $(s).hidden = s !== id;
+    }
+
+    function showMessage(text, ok = false) {
+      $('msg').textContent = text;
+      $('msg').className = ok ? 'msg ok' : 'msg';
+    }
+
+    // 暗号化されたファイルを src/ でのパス（例: games.json）で読み出す
+    async function readText(path, retry = true) {
+      try {
+        const id = state.manifest.files[path];
+        if (!id) throw new Error(`見つかりません: ${path}`);
+        const plain = await Vault.decryptBytes(state.key, await Vault.fetchBytes(new URL(`vault/${id}.bin`, base)));
+        return new TextDecoder().decode(plain);
+      } catch (err) {
+        // 開いている間にサイトが更新されると対応表が古くなるので、一度だけ読み直す
+        if (!retry) throw err;
+        state.manifest = await Vault.loadManifest(state.key, base);
+        return readText(path, false);
+      }
+    }
+
+    async function unlock(key) {
+      const manifest = await Vault.loadManifest(key, base); // カギが違えばここで失敗
+      state = { key, manifest, games: [] };
+      state.games = JSON.parse(await readText('games.json'));
+    }
+
+    function renderList() {
+      const list = $('games');
+      list.replaceChildren();
+      for (const game of state.games) {
+        const a = document.createElement('a');
+        a.className = 'game';
+        a.href = `#play/${encodeURIComponent(game.id)}`;
+        const emoji = document.createElement('div');
+        emoji.className = 'emoji';
+        emoji.textContent = game.emoji || '🎲';
+        const title = document.createElement('h2');
+        title.textContent = game.title;
+        const desc = document.createElement('p');
+        desc.textContent = game.description || '';
+        a.append(emoji, title, desc);
+        list.append(a);
+      }
+      if (!state.games.length) list.textContent = 'まだゲームがありません。';
+    }
+
+    async function route() {
+      if (!state) return show('login');
+      const m = location.hash.match(/^#play\/(.+)$/);
+      const game = m && state.games.find((g) => g.id === decodeURIComponent(m[1]));
+      if (!game) {
+        $('frame').removeAttribute('srcdoc');
+        renderList();
+        return show('list');
+      }
+      document.title = `${game.title} - 間々田ンシャル生命`;
+      $('play-title').textContent = game.title;
+      show('play');
+      try {
+        $('frame').srcdoc = await readText(`games/${game.id}/index.html`);
+      } catch (err) {
+        console.warn(err);
+        $('frame').srcdoc = '<p style="font-family:sans-serif">ゲームを読み込めませんでした。</p>';
+      }
+    }
+
+    $('form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      $('submit').disabled = true;
+      showMessage('確認中…', true);
+      try {
+        const key = await Vault.deriveKey($('passcode').value, base);
+        await unlock(key);
+        await Vault.saveKey(key); // 次回から入力不要にする（ログアウトで削除）
+        $('passcode').value = '';
+        showMessage('');
+        route();
+      } catch (err) {
+        console.warn(err);
+        state = null;
+        // 復号の失敗（OperationError）＝パスコード違い。それ以外は通信などの問題
+        showMessage(err.name === 'OperationError' ? 'パスコードが違います。' : '読み込みに失敗しました。時間をおいて再度お試しください。');
+      } finally {
+        $('submit').disabled = false;
+      }
+    });
+
+    $('logout').addEventListener('click', async () => {
+      await Vault.clearKey();
+      state = null;
+      location.hash = '';
+      showMessage('ログアウトしました。', true);
+      show('login');
+    });
+
+    window.addEventListener('hashchange', () => {
+      document.title = '間々田ンシャル生命';
+      route();
+    });
+
+    // 起動時: 前回ログインしたカギが残っていれば自動で入る
+    (async () => {
+      if (!window.crypto?.subtle || !window.indexedDB) {
+        show('login');
+        showMessage('このブラウザでは開けません。https のページで、Safari や Chrome などで開いてください。');
+        $('submit').disabled = true;
+        return;
+      }
+      try {
+        const key = await Vault.loadKey();
+        if (key) await unlock(key);
+      } catch (err) {
+        // パスコードが変更された等で合わなくなったカギは捨てる
+        console.warn(err);
+        state = null;
+        if (err.name === 'OperationError') await Vault.clearKey().catch(() => {});
+      }
+      await route();
+      if (!state) $('passcode').focus();
+    })();
+  </script>
+</body>
+</html>
