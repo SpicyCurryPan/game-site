@@ -1,6 +1,6 @@
 # 間々田ンシャル生命（パスコード付きゲーム置き場）
 
-GitHub Pages で公開する前提の、パスコードを知っている人だけが遊べるゲーム置き場です。
+Cloudflare（Workers）で公開している、パスコードを知っている人だけが遊べるゲーム置き場です。
 
 ゲーム本体と一覧は**パスコードで暗号化して**公開します。ページのソースを見ても、パスコードがなければ中身は読めません。
 
@@ -43,13 +43,13 @@ game-site/
 
 古いパスコードでログインしていた人は、次に開いたとき自動でログイン画面に戻ります。
 
-## GitHub Pages での公開
+## 公開のしくみ（Cloudflare）
 
-1. このフォルダを GitHub リポジトリにする（`.gitignore` で `.env` と `src/` は除外されています）
-2. リポジトリの Settings → Pages → 「Deploy from a branch」で、ブランチ `main`、フォルダ `/docs` を選ぶ
-3. 上げる前に、`.env` と `src/` が含まれていないか必ず確認する
-
-公開中の住所: https://spicycurrypan.github.io/game-site/
+- このフォルダは GitHub のリポジトリ `game-site` で管理しています（`.gitignore` で `.env` と `src/` は除外）
+- Cloudflare の「Workers & Pages」が GitHub とつながっていて、`main` に Push すると自動で公開されます
+- 公開するのは `docs/` フォルダだけです（設定は `wrangler.jsonc`）
+- 公開中の住所は、Cloudflare の画面（Workers & Pages → game-site）で確認できます
+- Push する前に、`.env` と `src/` が含まれていないか必ず確認してください
 
 ### 更新するとき（GitHub Desktop）
 
