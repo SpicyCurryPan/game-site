@@ -49,6 +49,14 @@ game-site/
 2. リポジトリの Settings → Pages → 「Deploy from a branch」で、ブランチ `main`、フォルダ `/docs` を選ぶ
 3. 上げる前に、`.env` と `src/` が含まれていないか必ず確認する
 
+公開中の住所: https://spicycurrypan.github.io/game-site/
+
+### 更新するとき（GitHub Desktop）
+
+1. `npm run build` を実行する
+2. GitHub Desktop を開き、左下の「Summary」に変更内容をひとこと書いて「Commit to main」を押す
+3. 上の「Push origin」を押す（1〜2分で公開中のページに反映されます）
+
 ## このしくみの弱点（必ず読んでください）
 
 - **パスコードが弱いと破られます。** 暗号化されたファイルは誰でもダウンロードできます。手元のコンピューターで何度でも試せるので、入力回数の制限はありません。短いパスコードや推測しやすい単語は避け、12文字以上（単語を3〜4個つなげるなど）にしてください。
