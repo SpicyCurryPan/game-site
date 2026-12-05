@@ -1,0 +1,10 @@
+// Cloudflare で公開するための設定。
+// docs/（npm run build で作った暗号化済みファイル）をそのまま公開する。
+// "name" は Cloudflare の画面で付けるプロジェクト名と同じにすること。
+{
+  "name": "game-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./docs"
+  }
+}
